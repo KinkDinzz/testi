@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Testimoni Oprek Dinzz</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#0b0b0f;
+      color:white;
+      font-family:Arial, Helvetica, sans-serif;
+      overflow-x:hidden;
+    }
+
+    .background{
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left,#2a2a72 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#009ffd 0%,transparent 25%),
+      #0b0b0f;
+      z-index:-1;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:999;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 25px;
+      backdrop-filter:blur(18px);
+      background:rgba(10,10,10,0.55);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .brand{
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      color:white;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:10px 18px;
+      border-radius:999px;
+      transition:.25s;
+      font-size:14px;
+      font-weight:600;
+      backdrop-filter:blur(10px);
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,0.14);
+    }
+
+    .btn.primary{
+      background:white;
+      color:black;
+    }
+
+    header{
+      padding:70px 20px 40px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:48px;
+      margin-bottom:15px;
+    }
+
+    header p{
+      max-width:700px;
+      margin:auto;
+      opacity:.75;
+      line-height:1.7;
+      font-size:16px;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:35px;
+    }
+
+    .stat-card{
+      min-width:160px;
+      padding:20px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(14px);
+    }
+
+    .stat-card h2{
+      font-size:30px;
+      margin-bottom:6px;
+    }
+
+    .container{
+      width:100%;
+      max-width:1250px;
+      margin:auto;
+      padding:20px 20px 100px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+      gap:24px;
+      align-items:start;
+    }
+
+    .telegram-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
+      overflow:hidden;
+      padding:12px;
+      backdrop-filter:blur(10px);
+      transition:.25s;
+    }
+
+    .telegram-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(255,255,255,0.16);
+    }
+
+    .loading{
+      text-align:center;
+      padding:60px 20px;
+      opacity:.65;
+      font-size:17px;
+    }
+
+    .footer{
+      text-align:center;
+      padding:30px;
+      opacity:.45;
+      font-size:14px;
+    }
+
+    @media(max-width:700px){
+
+      .topbar{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .actions{
+        justify-content:center;
+      }
+
+      header h1{
+        font-size:36px;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background"></div>
+
+  <div class="topbar">
+
+    <div class="brand">
+      Oprek Dinzz
+    </div>
+
+    <div class="actions">
+
+      <a
+        class="btn primary"
+        href="https://t.me/luvyuxy"
+        target="_blank"
+      >
+        Contact Me
+      </a>
+
+      <a
+        class="btn"
+        href="https://wa.me/6285175002633"
+        target="_blank"
+      >
+        WhatsApp
+      </a>
+
+      <a
+        class="btn"
+        href="https://t.me/testioprekdinzz"
+        target="_blank"
+      >
+        Telegram Channel
+      </a>
+
+    </div>
+
+  </div>
+
+  <header>
+
+    <h1>Testimoni Customer</h1>
+
+    <p>
+      Semua testimoni yang ditampilkan diambil langsung dari channel Telegram kami,
+      memastikan keaslian dan transparansi layanan kami kepada pelanggan.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <h2 id="totalPosts">0</h2>
+        <span>Total Post</span>
+      </div>
+
+      <div class="stat-card">
+        <h2>Trusted</h2>
+        <span>Service</span>
+      </div>
+
+      <div class="stat-card">
+        <h2>24/7</h2>
+        <span>Fast Response</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <div class="container">
+
+    <div class="loading" id="loading">
+      Mengambil testimoni terbaru...
+    </div>
+
+    <div class="grid" id="telegramGrid"></div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 Oprek Dinzz
+  </div>
+
+  <script>
+
+    const CHANNEL_USERNAME = "testioprekdinzz";
+
+    const START_POST = 1;
+    const END_POST = 280;
+
+    const grid = document.getElementById("telegramGrid");
+    const loading = document.getElementById("loading");
+
+    document.getElementById("totalPosts").innerText =
+      END_POST - START_POST + 1;
+
+    function createTelegramEmbed(postId){
+
+      const card = document.createElement("div");
+      card.className = "telegram-card";
+
+      const script = document.createElement("script");
+
+      script.src =
+        "https://telegram.org/js/telegram-widget.js?22";
+
+      script.async = true;
+
+      script.setAttribute(
+        "data-telegram-post",
+        `${CHANNEL_USERNAME}/${postId}`
+      );
+
+      script.setAttribute("data-width", "100%");
+      script.setAttribute("data-dark", "1");
+
+      card.appendChild(script);
+
+      grid.appendChild(card);
+
+    }
+
+    async function loadPosts(){
+
+      loading.style.display = "block";
+
+      for(let i = END_POST; i >= START_POST; i--){
+
+        createTelegramEmbed(i);
+
+        await new Promise(resolve =>
+          setTimeout(resolve, 120)
+        );
+
+      }
+
+      loading.style.display = "none";
+
+    }
+
+    loadPosts();
+
+  </script>
+
+</body>
+</html>
